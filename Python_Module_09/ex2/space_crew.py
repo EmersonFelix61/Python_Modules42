@@ -37,7 +37,6 @@ class SpaceMission(BaseModel):
     mission_status: str = "planned"
     budget_millions: float = Field(ge=1, le=10000)
 
-
     @model_validator(mode="after")
     def validate_mission(self) -> "SpaceMission":
         if not self.mission_id.startswith("M"):
@@ -61,6 +60,7 @@ class SpaceMission(BaseModel):
                 "Mission must have at least one Commander or Captain"
             )
 
+        # Multiplication also handles odd-sized crews without rounding down.
         if self.duration_days > 365 and experienced * 2 < len(self.crew):
             raise ValueError(
                 "Long missions require at least 50% experienced crew"

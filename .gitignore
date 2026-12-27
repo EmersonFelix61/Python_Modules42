@@ -1,0 +1,14 @@
+# Local Python environments and generated files
+.venv/
+venv/
+lab_env/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Local secrets; keep example configuration files
+.env
+.env.*
+!.env.example
